@@ -4,12 +4,12 @@
     "{{ server }}"{% if not loop.last %},{% endif %}
   {% endfor %}
   ]
-  CNAMEdeepInspect = {{ hseph_dns_cnamedeepinspect }}
-  blockESNI = {{ hseph_dns_blockesni }}
-  EDNS0ECS = {{ hseph_dns_edns0ecs }}
-  ignoreLocalhost = {{ hseph_dns_ignorelocalhost }}
-  showDNSSEC = {{ hseph_dns_showdnssec }}
-  analyzeOnlyAandAAAA = {{ hseph_dns_analyzeonlyaandaaaa }}
+  CNAMEdeepInspect = {{ hseph_dns_cnamedeepinspect | lower }}
+  blockESNI = {{ hseph_dns_blockesni | lower }}
+  EDNS0ECS = {{ hseph_dns_edns0ecs | lower }}
+  ignoreLocalhost = {{ hseph_dns_ignorelocalhost | lower }}
+  showDNSSEC = {{ hseph_dns_showdnssec | lower }}
+  analyzeOnlyAandAAAA = {{ hseph_dns_analyzeonlyaandaaaa | lower }}
   piholePTR = "{{ hseph_dns_piholeptr }}"
   replyWhenBusy = "{{ hseph_dns_replywhenbusy }}"
   blockTTL = {{ hseph_dns_blockttl }}
@@ -18,15 +18,15 @@
     "{{ host }}"{% if not loop.last %}, {% endif %}
   {% endfor %}
   ]
-  domainNeeded = {{ hseph_dns_domainneeded }}
-  expandHosts = {{ hseph_dns_expandhosts }}
+  domainNeeded = {{ hseph_dns_domainneeded | lower }}
+  expandHosts = {{ hseph_dns_expandhosts | lower }}
   domain = "{{ hseph_dns_domain }}"
-  bogusPriv = {{ hseph_dns_boguspriv }}
-  dnssec = {{ hseph_dns_dnssec }}
+  bogusPriv = {{ hseph_dns_boguspriv | lower }}
+  dnssec = {{ hseph_dns_dnssec | lower }}
   interface = "{{ hseph_dns_interface }}"
   hostRecord = "{{ hseph_dns_hostrecord }}"
   listeningMode = "{{ hseph_dns_listeningmode }}"
-  queryLogging = {{ hseph_dns_querylogging }}
+  queryLogging = {{ hseph_dns_querylogging | lower }}
   cnameRecords = [
   {% for cname in hseph_dns_cnamerecords %}
     "{{ cname }}"{% if not loop.last %}, {% endif %}
@@ -45,25 +45,25 @@
     upstreamBlockedTTL = {{ hseph_dns_cache_upstreamblockedttl }}
 
   [dns.blocking]
-    active = {{ hseph_dns_blocking_active }}
+    active = {{ hseph_dns_blocking_active | lower }}
     mode = "{{ hseph_dns_blocking_mode }}"
     edns = "{{ hseph_dns_blocking_edns }}"
 
   [dns.specialDomains]
-    mozillaCanary = {{ hseph_dns_specialdomains_mozillacanary }}
-    iCloudPrivateRelay = {{ hseph_dns_specialdomains_icloudprivaterelay }}
-    designatedResolver = {{ hseph_dns_specialdomains_designatedresolver }}
+    mozillaCanary = {{ hseph_dns_specialdomains_mozillacanary | lower }}
+    iCloudPrivateRelay = {{ hseph_dns_specialdomains_icloudprivaterelay | lower }}
+    designatedResolver = {{ hseph_dns_specialdomains_designatedresolver | lower }}
 
     [dns.reply.host]
-      force4 = {{ hseph_dns_reply_host_force4 }}
+      force4 = {{ hseph_dns_reply_host_force4 | lower }}
       IPv4 = "{{ hseph_dns_reply_host_ipv4 }}"
-      force6 = {{ hseph_dns_reply_host_force6 }}
+      force6 = {{ hseph_dns_reply_host_force6 | lower }}
       IPv6 = "{{ hseph_dns_reply_host_ipv6 }}"
 
     [dns.reply.blocking]
-      force4 = {{ hseph_dns_reply_blocking_force4 }}
+      force4 = {{ hseph_dns_reply_blocking_force4 | lower }}
       IPv4 = "{{ hseph_dns_reply_blocking_ipv4 }}"
-      force6 = {{ hseph_dns_reply_blocking_force6 }}
+      force6 = {{ hseph_dns_reply_blocking_force6 | lower }}
       IPv6 = "{{ hseph_dns_reply_blocking_ipv6 }}"
 
   [dns.rateLimit]
@@ -71,17 +71,17 @@
     interval = {{ hseph_dns_ratelimit_interval }}
 
 [dhcp]
-  active = {{ hseph_dhcp_active }}
+  active = {{ hseph_dhcp_active | lower }}
   start = "{{ hseph_dhcp_start }}"
   end = "{{ hseph_dhcp_end }}"
   router = "{{ hseph_dhcp_router }}"
   netmask = "{{ hseph_dhcp_netmask }}"
   leaseTime = "{{ hseph_dhcp_leasetime }}"
-  ipv6 = {{ hseph_dhcp_ipv6 }}
-  rapidCommit = {{ hseph_dhcp_rapidcommit }}
-  multiDNS = {{ hseph_dhcp_multidns }}
-  logging = {{ hseph_dhcp_logging }}
-  ignoreUnknownClients = {{ hseph_dhcp_ignoreunknownclients }}
+  ipv6 = {{ hseph_dhcp_ipv6 | lower }}
+  rapidCommit = {{ hseph_dhcp_rapidcommit | lower }}
+  multiDNS = {{ hseph_dhcp_multidns | lower }}
+  logging = {{ hseph_dhcp_logging | lower }}
+  ignoreUnknownClients = {{ hseph_dhcp_ignoreunknownclients | lower }}
   hosts = [
   {% for host in hseph_dhcp_hosts %}
     "{{ host }}"{% if not loop.last %}, {% endif %}
@@ -89,38 +89,38 @@
   ]
 
 [ntp.ipv4]
-  active = {{ hseph_ntp_ipv4_active }}
+  active = {{ hseph_ntp_ipv4_active | lower }}
   address = "{{ hseph_ntp_ipv4_address }}"
 
 [ntp.ipv6]
-  active = {{ hseph_ntp_ipv6_active }}
+  active = {{ hseph_ntp_ipv6_active | lower }}
   address = "{{ hseph_ntp_ipv6_address }}"
 
 [ntp.sync]
-  active = {{ hseph_ntp_sync_active }}
+  active = {{ hseph_ntp_sync_active | lower }}
   server = "{{ hseph_ntp_sync_server }}"
   interval = {{ hseph_ntp_sync_interval }}
   count = {{ hseph_ntp_sync_count }}
 
   [ntp.sync.rtc]
-    set = {{ hseph_ntp_sync_rtc_set }}
+    set = {{ hseph_ntp_sync_rtc_set | lower }}
     device = "{{ hseph_ntp_sync_rtc_device }}"
-    utc = {{ hseph_ntp_sync_rtc_utc }}
+    utc = {{ hseph_ntp_sync_rtc_utc | lower }}
 
 [resolver]
-  resolveIPv4 = {{ hseph_resolver_resolveipv4 }}
-  resolveIPv6 = {{ hseph_resolver_resolveipv6 }}
-  networkNames = {{ hseph_resolver_networknames }}
+  resolveIPv4 = {{ hseph_resolver_resolveipv4 | lower }}
+  resolveIPv6 = {{ hseph_resolver_resolveipv6 | lower }}
+  networkNames = {{ hseph_resolver_networknames | lower }}
   refreshNames = "{{ hseph_resolver_refreshnames }}"
 
 [database]
-  DBimport = {{ hseph_database_dbimport }}
+  DBimport = {{ hseph_database_dbimport | lower }}
   maxDBdays = {{ hseph_database_maxdbdays }}
   DBinterval = {{ hseph_database_dbinterval }}
-  useWAL = {{ hseph_database_usewal }}
+  useWAL = {{ hseph_database_usewal | lower }}
 
   [database.network]
-    parseARPcache = {{ hseph_database_network_parsearpcache }}
+    parseARPcache = {{ hseph_database_network_parsearpcache | lower }}
     expire = {{ hseph_database_network_expire }}
 
 [webserver]
@@ -133,11 +133,11 @@
     "{{ header }}"{% if not loop.last %},{% endif %}
   {% endfor %}
   ]
-  serve_all = {{ hseph_webserver_serve_all }}
+  serve_all = {{ hseph_webserver_serve_all | lower }}
 
   [webserver.session]
     timeout = {{ hseph_webserver_session_timeout }}
-    restore = {{ hseph_webserver_session_restore }}
+    restore = {{ hseph_webserver_session_restore | lower }}
 
   [webserver.tls]
     cert = "{{ hseph_webserver_tls_cert }}"
@@ -148,17 +148,17 @@
     prefix = "{{ hseph_webserver_paths_prefix }}"
 
   [webserver.interface]
-    boxed = {{ hseph_webserver_interface_boxed }}
+    boxed = {{ hseph_webserver_interface_boxed | lower }}
     theme = "{{ hseph_webserver_interface_theme }}"
 
   [webserver.api]
     max_sessions = {{ hseph_webserver_api_max_sessions }}
-    prettyJSON = {{ hseph_webserver_api_prettyjson }}
+    prettyJSON = {{ hseph_webserver_api_prettyjson | lower }}
     pwhash = "{{ hseph_webserver_api_pwhash }}"
     totp_secret = "{{ hseph_webserver_api_totp_secret }}"
     app_pwhash = "{{ hseph_webserver_api_app_pwhash }}"
-    app_sudo = {{ hseph_webserver_api_app_sudo }}
-    cli_pw = {{ hseph_webserver_api_cli_pw }}
+    app_sudo = {{ hseph_webserver_api_app_sudo | lower }}
+    cli_pw = {{ hseph_webserver_api_cli_pw | lower }}
     excludeClients = [
     {% for client in hseph_webserver_api_excludeclients %}
       "{{ client }}"{% if not loop.last %}, {% endif %}
@@ -171,8 +171,8 @@
     ]
     maxHistory = {{ hseph_webserver_api_maxhistory }}
     maxClients = {{ hseph_webserver_api_maxclients }}
-    client_history_global_max = {{ hseph_webserver_api_client_history_global_max }}
-    allow_destructive = {{ hseph_webserver_api_allow_destructive }}
+    client_history_global_max = {{ hseph_webserver_api_client_history_global_max | lower }}
+    allow_destructive = {{ hseph_webserver_api_allow_destructive | lower }}
 
     [webserver.api.temp]
       limit = {{ hseph_webserver_api_temp_limit }}
@@ -195,49 +195,49 @@
   privacylevel = {{ hseph_misc_privacylevel }}
   delay_startup = {{ hseph_misc_delay_startup }}
   nice = {{ hseph_misc_nice }}
-  addr2line = {{ hseph_misc_addr2line }}
-  etc_dnsmasq_d = {{ hseph_misc_etc_dnsmasq_d }}
+  addr2line = {{ hseph_misc_addr2line | lower }}
+  etc_dnsmasq_d = {{ hseph_misc_etc_dnsmasq_d | lower }}
   dnsmasq_lines = [
   {% for line in hseph_misc_dnsmasq_lines %}
     "{{ line }}"{% if not loop.last %}, {% endif %}
   {% endfor %}
   ]
-  extraLogging = {{ hseph_misc_extralogging }}
-  readOnly = {{ hseph_misc_readonly }}
+  extraLogging = {{ hseph_misc_extralogging | lower }}
+  readOnly = {{ hseph_misc_readonly | lower }}
 
   [misc.check]
-    load = {{ hseph_misc_check_load }}
+    load = {{ hseph_misc_check_load | lower }}
     shmem = {{ hseph_misc_check_shmem }}
     disk = {{ hseph_misc_check_disk }}
 
 [debug]
-  database = {{ hseph_debug_database }}
-  networking = {{ hseph_debug_networking }}
-  locks = {{ hseph_debug_locks }}
-  queries = {{ hseph_debug_queries }}
-  flags = {{ hseph_debug_flags }}
-  shmem = {{ hseph_debug_shmem }}
-  gc = {{ hseph_debug_gc }}
-  arp = {{ hseph_debug_arp }}
-  regex = {{ hseph_debug_regex }}
-  api = {{ hseph_debug_api }}
-  tls = {{ hseph_debug_tls }}
-  overtime = {{ hseph_debug_overtime }}
-  status = {{ hseph_debug_status }}
-  caps = {{ hseph_debug_caps }}
-  dnssec = {{ hseph_debug_dnssec }}
-  vectors = {{ hseph_debug_vectors }}
-  resolver = {{ hseph_debug_resolver }}
-  edns0 = {{ hseph_debug_edns0 }}
-  clients = {{ hseph_debug_clients }}
-  aliasclients = {{ hseph_debug_aliasclients }}
-  events = {{ hseph_debug_events }}
-  helper = {{ hseph_debug_helper }}
-  config = {{ hseph_debug_config }}
-  inotify = {{ hseph_debug_inotify }}
-  webserver = {{ hseph_debug_webserver }}
-  extra = {{ hseph_debug_extra }}
-  reserved = {{ hseph_debug_reserved }}
-  ntp = {{ hseph_debug_ntp }}
-  netlink = {{ hseph_debug_netlink }}
-  all = {{ hseph_debug_all }}
+  database = {{ hseph_debug_database | lower }}
+  networking = {{ hseph_debug_networking | lower }}
+  locks = {{ hseph_debug_locks | lower }}
+  queries = {{ hseph_debug_queries | lower }}
+  flags = {{ hseph_debug_flags | lower }}
+  shmem = {{ hseph_debug_shmem | lower }}
+  gc = {{ hseph_debug_gc | lower }}
+  arp = {{ hseph_debug_arp | lower }}
+  regex = {{ hseph_debug_regex | lower }}
+  api = {{ hseph_debug_api | lower }}
+  tls = {{ hseph_debug_tls | lower }}
+  overtime = {{ hseph_debug_overtime | lower }}
+  status = {{ hseph_debug_status | lower }}
+  caps = {{ hseph_debug_caps | lower }}
+  dnssec = {{ hseph_debug_dnssec | lower }}
+  vectors = {{ hseph_debug_vectors | lower }}
+  resolver = {{ hseph_debug_resolver | lower }}
+  edns0 = {{ hseph_debug_edns0 | lower }}
+  clients = {{ hseph_debug_clients | lower }}
+  aliasclients = {{ hseph_debug_aliasclients | lower }}
+  events = {{ hseph_debug_events | lower }}
+  helper = {{ hseph_debug_helper | lower }}
+  config = {{ hseph_debug_config | lower }}
+  inotify = {{ hseph_debug_inotify | lower }}
+  webserver = {{ hseph_debug_webserver | lower }}
+  extra = {{ hseph_debug_extra | lower }}
+  reserved = {{ hseph_debug_reserved | lower }}
+  ntp = {{ hseph_debug_ntp | lower }}
+  netlink = {{ hseph_debug_netlink | lower }}
+  all = {{ hseph_debug_all | lower }}
