@@ -15,15 +15,9 @@
 This role installs, configures, and manages [Pi-hole](https://pi-hole.net/) using Ansible.
 It supports version 6.x and sets up the complete config file - including DNS,DHCP, NTP, and web interface - while also managing blocklists and domainlists directly via the Pi-hole database.
 
-By default, Pi-hole is configured to use a local [cloudflared](https://developers.cloudflare.com/cloudflared/) instance as its upstream DNS-over-HTTPS (DoH) resolver.
-You can deploy and manage this DoH proxy using the [`HomeSecExplorer.cloudflared`](hhttps://github.com/HomeSecExplorer/ansible-role-cloudflared) role, or customize your DNS upstreams via the `hseph_upstreams` variable.
-E.g. cloudflare:
-
-```yaml
-hseph_upstreams:
-  - '1.1.1.1'
-  - '1.0.0.1'
-```
+By default, Pi-hole forwards upstream queries to Cloudflare's standard
+IPv4 resolvers over unencrypted DNS. Set `hseph_upstreams` to use a
+different provider or a local resolver.
 
 Ideal for self-hosted networks, homelabs, or as a privacy-focused DNS resolver.
 
@@ -39,8 +33,8 @@ Ideal for self-hosted networks, homelabs, or as a privacy-focused DNS resolver.
 
 > See the [Pi-hole system requirements](https://docs.pi-hole.net/main/prerequisites/) for official OS support details.
 
-- Debian 11 (Bullseye), 12 (Bookworm), 13 (Trixie)
-- Ubuntu 22.04 (Jammy), 24.04 (Noble)
+- Debian 13 (Trixie)
+- Ubuntu 24.04 (Noble)
 
 > ⚠️ The OS compatibility check (`hseph_os_check`) ensures supported platforms for this role - not official Pi-hole support.
 
@@ -51,10 +45,7 @@ Ideal for self-hosted networks, homelabs, or as a privacy-focused DNS resolver.
 | Distro | Version | Manually verified | CI | Notes |
 |:-------|:--------|:-----------------:|:--:|:-----|
 | Debian | 13 | :white_check_mark: | :repeat: |  |
-| Debian | 12 | :white_check_mark: | :repeat: |  |
-| Debian | 11 | :white_circle: | :repeat: |  |
 | Ubuntu | 24.04 | :white_check_mark: | :repeat: |  |
-| Ubuntu | 22.04 | :white_circle: | :repeat: |  |
 
 ---
 

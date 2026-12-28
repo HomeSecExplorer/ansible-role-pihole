@@ -76,8 +76,8 @@ hseph_dns_entries:
 hseph_dns_domain: 'lan'  # Local DNS domain
 # Array of upstream DNS servers (IP or hostname, optionally with port)
 hseph_upstreams:
-  - '127.0.0.1#5053'
-  - '127.0.0.1#5054'
+  - '1.1.1.1'
+  - '1.0.0.1'
 # Whether to enable deep CNAME inspection. Useful for blocking CNAME cloaking.
 hseph_dns_cnamedeepinspect: true
 # Whether to block ESNI (Encrypted Server Name Indication) subdomains.
